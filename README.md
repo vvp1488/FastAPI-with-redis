@@ -70,3 +70,4 @@ The server handles `SIGTERM` and `SIGINT` signals to ensure a smooth shutdown pr
 4. **Periodic Checks**: A background task runs every minute.
 5. **Early Exit**: If the last active user disconnects before the timer expires, the server shuts down immediately.
 6. **Force Exit**: If users are still connected after 30 minutes, the server forcibly closes connections and shuts down.
+7. **Startup Cleanup: Each time the server starts with multiple Uvicorn workers, the Redis database is flushed to ensure a clean shared state.
